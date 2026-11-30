@@ -95,23 +95,22 @@ test("the licence section has the adaptation note and the full MIT text, word fo
   expect(await section.locator("[data-licence]").textContent()).toBe(MIT);
 });
 
-test("Who to follow lists Matt Pocock, Jeff Su and Kun Chen in order, with the links to start with", async ({ page }) => {
+test("Who to follow lists Andrej Karpathy, Matt Pocock and Jeff Su in order, with the links to start with", async ({ page }) => {
   await page.goto("./handout/");
   const people = page.locator("[data-person]");
-  await expect(people.locator("b")).toHaveText(["Matt Pocock", "Jeff Su", "Kun Chen"]);
+  await expect(people.locator("b")).toHaveText(["Andrej Karpathy", "Matt Pocock", "Jeff Su"]);
   const links = async (i) => people.nth(i).locator("a").evaluateAll((as) => as.map((a) => a.href));
   expect(await links(0)).toEqual([
+    "https://www.youtube.com/@AndrejKarpathy",
+    "https://www.youtube.com/watch?v=EWvNQjAaOHw",
+  ]);
+  expect(await links(1)).toEqual([
     "https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa",
     "https://www.aihero.dev/ai-coding-dictionary",
   ]);
-  expect(await links(1)).toEqual([
+  expect(await links(2)).toEqual([
     "https://www.youtube.com/@jeffsu",
     "https://www.youtube.com/watch?v=FwOTs4UxQS4",
-  ]);
-  expect(await links(2)).toEqual([
-    "https://www.youtube.com/@kunchenguid",
-    "https://blog.kunchenguid.com/",
-    "https://creatoreconomy.so/p/how-this-ex-meta-l8-engineer-ships-40-prs-a-day-with-ai-kun-chen",
   ]);
   const section = page.locator("section", { has: page.getByRole("heading", { name: "Who to follow" }) });
   await expect(section.locator('a[href="https://code.claude.com/docs/en/best-practices"]')).toHaveCount(1);
@@ -121,7 +120,7 @@ test("the sources table lists each idea in Talk order with a primary and a secon
   await page.goto("./handout/");
   const rows = page.locator("table tbody tr");
   await expect(rows.locator("td:first-child")).toHaveText([
-    "Grilling", "Shared vocabulary", "Environment inspection", "Prototype", "Plan, then build", "Smart zone", "Skills",
+    "Grilling", "Shared vocabulary", "Environment inspection", "Prototype", "Spec, then build", "Smart zone", "Skills",
   ]);
   for (const row of await rows.all()) {
     await expect(row.locator("td:nth-child(2) a")).toHaveCount(1);

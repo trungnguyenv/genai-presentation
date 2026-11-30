@@ -5,19 +5,25 @@ A talk for my team of developers and testers, meant to get them adopting and exc
 ## Language
 
 **Talk**:
-The whole session given to the team: the slides plus the live demo, delivered once on a screen-shared call.
+The whole session given to the team: the slides plus the two demos, delivered once on a screen-shared call.
 _Avoid_: Presentation, session, deck (when meaning the whole thing)
 
 **Slides**:
-The slide deck shown during the talk, excluding the demo.
+The slide deck shown during the talk, excluding the demos.
 _Avoid_: Deck, presentation
 
 **Demo**:
-The part of the talk where the presenter drives a real generative AI tool live in front of the team.
+A part of the talk where the presenter drives a real generative AI tool live in front of the team. The talk has two: the grilling demo and, later, the making-of demo.
 _Avoid_: Walkthrough, showcase
 
+**Grilling demo**:
+The first demo: a live grilling session on a task.
+
+**Making-of demo**:
+The second demo: a deeper look at how this talk was made with the ideas it teaches.
+
 **Talk spec**:
-The decided plan for the talk (outline, the point of each slide, and the demo script), ready to hand off for building.
+The decided plan for the talk (outline, the point of each slide, and the demo scripts), ready to hand off for building.
 _Avoid_: Plan, outline (when meaning the whole spec)
 
 **Slide point**:
@@ -39,8 +45,16 @@ _Avoid_: Agent group, advanced group, power users
 ## Ideas the talk teaches
 
 **Grilling**:
-Having the AI interview you, one round of questions at a time, until you and it share an understanding of the task, instead of writing a long prompt yourself.
+Having the AI question you, one round at a time, until you and it share an understanding, instead of writing a long prompt yourself. Usually about a task you want done; it also works on material you are learning, such as a document, to check that you understood it.
 _Avoid_: Prompt engineering (when meaning this), interviewing
+
+**Shared understanding**:
+What grilling always ends in: you and the AI agree on the task, so either of you would describe it the same way. A small task doesn't need grilling to get there.
+_Avoid_: Plan, alignment
+
+**Spec**:
+A shared understanding written down, so a later step can build from it. Only worth writing for a task of large scope.
+_Avoid_: Plan, requirements doc
 
 **Skill**:
 A reusable prompt that sets how the AI works on a kind of task, such as grilling. An agent tool loads it on demand; in a chat tool you paste it in at the start of every new chat, or put it in the tool's custom instructions so it applies to every chat.

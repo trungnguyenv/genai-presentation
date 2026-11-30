@@ -8,7 +8,7 @@
   The Slides for the Talk. One self-contained file: no CDN, web fonts or images
   from the network. Each slide is one <section data-slide> below, in order, with
   its Slide point in <p data-slide-point>. Keys: → or space next, ← previous.
-  The current slide is in the URL hash (#1 to #17).
+  The current slide is in the URL hash (#1 to #20).
 -->
 <style>
   :root {
@@ -137,32 +137,57 @@
     <li>Then ask for a summary of the decisions.</li>
     <li>Read it. If you would have written the same, you're done.</li>
   </ul>
-  <p class="point" data-slide-point>Stop when you and the AI would write the same spec.</p>
+  <p class="point" data-slide-point>Stop when you and the AI share the same understanding.</p>
 </section>
 
-<!-- ===================== Slide 7: Now watch how this talk was made ===================== -->
+<!-- ===================== Slide 7: What you get ===================== -->
 <section class="slide" data-slide>
   <div class="section"><span>Grilling</span><span>7</span></div>
-  <h1>Now watch how<br>this talk was made</h1>
-  <p class="muted">Live demo</p>
-  <p class="point" data-slide-point>This talk was made by letting the AI grill me.</p>
+  <h2>What you get</h2>
+  <ul>
+    <li><b>Always:</b> a shared understanding between you and the AI.</li>
+    <li><b>Large scope:</b> write it down as a spec, so a later step can build from it.</li>
+    <li><b>Small task:</b> skip grilling and just ask.</li>
+  </ul>
+  <p class="point" data-slide-point>Grilling gives you a shared understanding; write it down only when the task is big.</p>
 </section>
 
-<!-- ===================== Slide 8: Shared vocabulary ===================== -->
+<!-- ===================== Slide 8: Not just for tasks ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Sharpen</span><span>8</span></div>
+  <div class="section"><span>Grilling</span><span>8</span></div>
+  <h2>Not just for tasks</h2>
+  <div class="chat-log">
+    <div class="msg me"><span class="who">You</span>Here's the payments design doc. Grill me on it to check I've understood it.</div>
+    <div class="msg"><span class="who">AI</span>Q1: The provider times out after charging the card. What happens?</div>
+    <div class="msg me"><span class="who">You</span>We retry it.</div>
+    <div class="msg"><span class="who">AI</span>Not quite: section 4 marks it pending, so nobody is charged twice.<span class="tag new">gap found</span></div>
+  </div>
+  <p class="point" data-slide-point>Grilling also checks what you've learned, not just what you want.</p>
+</section>
+
+<!-- ===================== Slide 9: Grilling demo ===================== -->
+<section class="slide" data-slide>
+  <div class="section"><span>Grilling</span><span>9</span></div>
+  <h1>Now watch a<br>grilling session</h1>
+  <p class="muted">Live demo</p>
+  <p class="point" data-slide-point>Watch the AI grill me on a real task.</p>
+</section>
+
+<!-- ===================== Slide 10: Shared vocabulary ===================== -->
+<section class="slide" data-slide>
+  <div class="section"><span>Sharpen</span><span>10</span></div>
   <h2>Shared vocabulary</h2>
   <p>"Order" means three things across our teams. Write down what each word means, once.</p>
   <div class="cols">
-    <div class="col ide"><h3>Cursor or Claude</h3>Keep a <code>GLOSSARY.md</code> in the repo, like the one in the demo. The agent reads it.</div>
+    <div class="col ide"><h3>Cursor or Claude</h3>Keep a <code>GLOSSARY.md</code> in the repo, like the one in the making-of demo. The agent reads it.</div>
     <div class="col chat"><h3>Copilot Chat</h3>Paste the glossary at the start of a new chat.</div>
   </div>
   <p class="point" data-slide-point>Agree on words once, and every later chat starts from them.</p>
 </section>
 
-<!-- ===================== Slide 9: Environment inspection ===================== -->
+<!-- ===================== Slide 11: Environment inspection ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Sharpen</span><span>9</span></div>
+  <div class="section"><span>Sharpen</span><span>11</span></div>
   <h2>Environment inspection</h2>
   <p>Your description of a problem is a guess too. Let the AI see the real material.</p>
   <div class="cols">
@@ -172,9 +197,9 @@
   <p class="point" data-slide-point>Show the AI the real thing, not your description of it.</p>
 </section>
 
-<!-- ===================== Slide 10: Prototype ===================== -->
+<!-- ===================== Slide 12: Prototype ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Sharpen</span><span>10</span></div>
+  <div class="section"><span>Sharpen</span><span>12</span></div>
   <h2>Prototype</h2>
   <p>Ask for a cheap, rough version first, and react to it.</p>
   <div class="cols">
@@ -184,21 +209,21 @@
   <p class="point" data-slide-point>React to something rough before you decide.</p>
 </section>
 
-<!-- ===================== Slide 11: Plan, then build ===================== -->
+<!-- ===================== Slide 13: Spec, then build ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Then build</span><span>11</span></div>
-  <h2>Plan, then build</h2>
-  <p>Grilling ends in a plan. Build from that plan, in a separate step.</p>
+  <div class="section"><span>Then build</span><span>13</span></div>
+  <h2>Spec, then build</h2>
+  <p>For large scope, write the shared understanding down as a spec. Build from it, in a separate step.</p>
   <div class="cols">
-    <div class="col ide"><h3>Cursor or Claude</h3>Save the plan to a file. Start a new session to build from it.</div>
+    <div class="col ide"><h3>Cursor or Claude</h3>Save the spec to a file. Start a new session to build from it.</div>
     <div class="col chat"><h3>Copilot Chat</h3>Copy the summary of decisions into a new chat, then ask for the output.</div>
   </div>
   <p class="point" data-slide-point>Decide first, build second.</p>
 </section>
 
-<!-- ===================== Slide 12: Smart zone ===================== -->
+<!-- ===================== Slide 14: Smart zone ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Then build</span><span>12</span></div>
+  <div class="section"><span>Then build</span><span>14</span></div>
   <h2>Smart zone</h2>
   <p>A long chat full of old tasks makes the AI less sharp. One task per chat.</p>
   <div class="cols">
@@ -208,9 +233,9 @@
   <p class="point" data-slide-point>Start a fresh chat for each task to keep the AI at its sharpest.</p>
 </section>
 
-<!-- ===================== Slide 13: Skills ===================== -->
+<!-- ===================== Slide 15: Skills ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Then build</span><span>13</span></div>
+  <div class="section"><span>Then build</span><span>15</span></div>
   <h2>Skills</h2>
   <p>A skill is a reusable prompt that sets how the AI works on a kind of task, such as grilling.</p>
   <div class="cols">
@@ -220,16 +245,24 @@
   <p class="point" data-slide-point>Write down how you want the AI to work once, then reuse it.</p>
 </section>
 
-<!-- ===================== Slide 14: Recap, one flow ===================== -->
+<!-- ===================== Slide 16: Making-of demo ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Close</span><span>14</span></div>
+  <div class="section"><span>Then build</span><span>16</span></div>
+  <h1>Now watch how<br>this talk was made</h1>
+  <p class="muted">Live demo</p>
+  <p class="point" data-slide-point>This talk was made with every idea you just saw.</p>
+</section>
+
+<!-- ===================== Slide 17: Recap, one flow ===================== -->
+<section class="slide" data-slide>
+  <div class="section"><span>Close</span><span>17</span></div>
   <h2>Recap: one flow</h2>
   <div class="flow">
     <div class="step">Grill</div>
     <div class="arrow">→</div>
     <div class="step">Sharpen<small>vocabulary, inspection, prototype</small></div>
     <div class="arrow">→</div>
-    <div class="step">Plan</div>
+    <div class="step">Spec<small>for large scope</small></div>
     <div class="arrow">→</div>
     <div class="step">Build<small>in a fresh chat</small></div>
   </div>
@@ -237,9 +270,9 @@
   <p class="point" data-slide-point>Understanding first, output second.</p>
 </section>
 
-<!-- ===================== Slide 15: Try it this week ===================== -->
+<!-- ===================== Slide 18: Try it this week ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Close</span><span>15</span></div>
+  <div class="section"><span>Close</span><span>18</span></div>
   <h2>Try it this week</h2>
   <ol>
     <li>Pick your next ticket.</li>
@@ -249,9 +282,9 @@
   <p class="point" data-slide-point>Start with one grilling round on your next task.</p>
 </section>
 
-<!-- ===================== Slide 16: A wise man once said ===================== -->
+<!-- ===================== Slide 19: A wise man once said ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Close</span><span>16</span></div>
+  <div class="section"><span>Close</span><span>19</span></div>
   <blockquote data-quote>
     <strong>Don't be afraid to learn something just because you may not end up doing it.</strong> Learning is about developing your ability to learn independently, so you can quickly adapt, acquire new skills, and explore different fields in a world that is constantly changing and full of uncertainty!
     <footer data-quote-credit>— a wise man</footer>
@@ -259,15 +292,15 @@
   <p class="point" data-slide-point>Learn it even if you never use it at work.</p>
 </section>
 
-<!-- ===================== Slide 17: Go further ===================== -->
+<!-- ===================== Slide 20: Go further ===================== -->
 <section class="slide" data-slide>
-  <div class="section"><span>Close</span><span>17</span></div>
+  <div class="section"><span>Close</span><span>20</span></div>
   <h2>Go further</h2>
   <p class="muted">Who to follow</p>
   <ul>
-    <li><b>Matt Pocock</b>: AI Hero and mattpocock/skills</li>
-    <li><b>Jeff Su</b></li>
-    <li><b>Kun Chen</b></li>
+    <li><b>Andrej Karpathy</b>: AI in general</li>
+    <li><b>Matt Pocock</b>: AI for engineering (AI Hero and mattpocock/skills)</li>
+    <li><b>Jeff Su</b>: AI for day-to-day productivity</li>
   </ul>
   <p style="margin-top:auto">All links and skills are in the handout:<br><a href="handout/index.html" data-handout-link>trungnguyenv.github.io/genai-presentation/handout/</a></p>
   <p class="point" data-slide-point>The ideas outlast the tools: take them wherever you explore next.</p>

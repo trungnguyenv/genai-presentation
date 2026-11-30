@@ -5,20 +5,20 @@ import { pathToFileURL } from "node:url";
 
 const site = join(import.meta.dirname, "..", "site");
 
-test("slide 17 links to the handout, and the handout links back, under the sub-path", async ({ page, baseURL }) => {
-  await page.goto("./#17");
+test("slide 20 links to the handout, and the handout links back, under the sub-path", async ({ page, baseURL }) => {
+  await page.goto("./#20");
   const link = page.locator("[data-slide]:visible a[data-handout-link]");
   await expect(link).toHaveText("trungnguyenv.github.io/genai-presentation/handout/");
   await link.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Let the AI grill you: handout");
   expect(page.url().startsWith(new URL("handout/", baseURL).href)).toBe(true);
   await page.locator("[data-slides-link]").click();
-  await expect(page.locator("[data-slide]")).toHaveCount(17);
+  await expect(page.locator("[data-slide]")).toHaveCount(20);
   expect(page.url().startsWith(baseURL)).toBe(true);
 });
 
 test("both pages work from file://", async ({ page }) => {
-  await page.goto(pathToFileURL(join(site, "index.html")).href + "#16");
+  await page.goto(pathToFileURL(join(site, "index.html")).href + "#19");
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("[data-slide]:visible [data-slide-point]")).toHaveText(
     "The ideas outlast the tools: take them wherever you explore next.",
@@ -27,7 +27,7 @@ test("both pages work from file://", async ({ page }) => {
   await expect(page.locator("[data-skill]")).toHaveCount(3);
   await expect(page.locator("[data-skill-length]").first()).not.toBeEmpty();
   await page.locator("[data-slides-link]").click();
-  await expect(page.locator("[data-slide]")).toHaveCount(17);
+  await expect(page.locator("[data-slide]")).toHaveCount(20);
 });
 
 test("the site folder holds only the published pages and .nojekyll", () => {
