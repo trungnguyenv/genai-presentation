@@ -7,7 +7,8 @@
 <!--
   The handout for the Talk. One self-contained page: no CDN, web fonts or images
   from the network. Each skill's text lives once, in its card's <pre data-skill-text>
-  (HTML-escaped). Copy and the character count both read it from there.
+  (HTML-escaped). Copy and the character count both read it from there. The
+  Custom instructions card's text is built from those cards when the page loads.
 -->
 <style>
   :root {
@@ -73,9 +74,9 @@
 <p>There are two ways to use a skill:</p>
 <ol>
   <li><b>Paste it at the start of every new chat</b>, with your task after it. Start with this.</li>
-  <li><b>Put it in Copilot Chat's custom instructions</b> (Settings › Personalization), so it applies to every chat. In our tenant they take at least 8,000 characters, so any of these skills fits.</li>
+  <li><b>Put <a href="#custom-instructions">Custom instructions</a> in Copilot Chat's custom instructions setting</b> (Settings › Personalization). It holds all three skills, and the AI picks the one that fits, in every chat. In our tenant the setting takes at least 8,000 characters, and Custom instructions fits.</li>
 </ol>
-<p class="note">For custom instructions, leave out the line "Follow this skill for the rest of this chat…" near the top of grill-me and prototype. It only makes sense in a paste. Watch out: grill-me in custom instructions grills you on <em>every</em> chat. wait-what is the low-risk one to keep on all the time.</p>
+<p class="note">Don't put a single skill card below in the custom instructions setting: grill-me there would grill you on <em>every</em> chat. Use Custom instructions instead. It says when each skill fits, and you can still say "grill me", "prototype this" or "just do it".</p>
 <p>Tip: save a skill in <b>Prompt Lab</b>, so you can find it again without opening this page.</p>
 
 <div class="card" data-skill="grill-me">
@@ -155,6 +156,11 @@ The two branches produce very different artifacts, so getting this wrong wastes 
 Wait, I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language we've agreed in this chat.
 &lt;/skill&gt;</pre></details>
 </div>
+<div class="card" id="custom-instructions" data-custom-instructions>
+  <div class="card-head"><h3>Custom instructions</h3><span class="muted" data-skill-length></span><button type="button" data-copy>Copy</button></div>
+  <p><b>Use it when</b> you want all three skills in every chat without pasting: copy it into Copilot Chat's custom instructions setting. It is the three skills above, without their "Follow this skill…" line, after rules for when the AI uses each one.</p>
+  <details><summary>Show the text</summary><pre data-skill-text></pre></details>
+</div>
 </section>
 
 <!-- ===================== 3. Who to follow ===================== -->
@@ -217,7 +223,32 @@ SOFTWARE.</pre>
 </main>
 
 <script>
-  for (const card of document.querySelectorAll("[data-skill]")) {
+  // Custom instructions are built from the cards, so each skill's wording lives once.
+  // Only the routing rules and wait-what's rewrite (as an instruction, not the user talking) live here.
+  const ROUTING = `You have three skills, below. Use one only when its rule fits; otherwise answer normally.
+
+- grill-me: when my message is a task with decisions still open. Not for plain questions or small tasks you can just do.
+- prototype: when I ask whether some logic feels right, or what something should look like.
+- wait-what: when I say I'm lost ("wait what?", "I don't follow").
+
+I can override you: "grill me" or "prototype this" starts that skill; "just do it" skips it.
+When you start a skill, say so in one line first, e.g. "Using grill-me." Use one skill at a time. When it ends, go back to answering normally.`;
+  const WAIT_WHAT = "When the user is lost, re-pitch your last message: give a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language you and the user have agreed in this chat.";
+
+  // A card's text without its paste-only "Follow this skill…" line (and the blank line after it).
+  function forCustomInstructions(name, text) {
+    const lines = text.split("\n");
+    const follow = lines.findIndex((l) => l.startsWith("Follow this skill for the rest of this chat."));
+    if (follow !== -1) lines.splice(follow, lines[follow + 1] === "" ? 2 : 1);
+    if (name === "wait-what") return [...lines.slice(0, 3), WAIT_WHAT, lines.at(-1)].join("\n");
+    return lines.join("\n");
+  }
+
+  const skills = [...document.querySelectorAll("[data-skill]")].map((card) =>
+    forCustomInstructions(card.dataset.skill, card.querySelector("[data-skill-text]").textContent));
+  document.querySelector("[data-custom-instructions] [data-skill-text]").textContent = [ROUTING, ...skills].join("\n\n");
+
+  for (const card of document.querySelectorAll("[data-skill], [data-custom-instructions]")) {
     const text = card.querySelector("[data-skill-text]").textContent;
     const button = card.querySelector("[data-copy]");
     card.querySelector("[data-skill-length]").textContent = `${text.length.toLocaleString("en")} characters`;

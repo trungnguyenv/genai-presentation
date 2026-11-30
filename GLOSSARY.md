@@ -57,8 +57,12 @@ A shared understanding written down, so a later step can build from it. Only wor
 _Avoid_: Plan, requirements doc
 
 **Skill**:
-A reusable prompt that sets how the AI works on a kind of task, such as grilling. An agent tool loads it on demand; in a chat tool you paste it in at the start of every new chat, or put it in the tool's custom instructions so it applies to every chat.
+A reusable prompt that sets how the AI works on a kind of task, such as grilling. An agent tool loads it on demand; in a chat tool you paste it in at the start of every new chat, or put it in the tool's custom instructions setting so it applies to every chat.
 _Avoid_: Template, system prompt, custom instructions
+
+**Custom instructions**:
+The text the Copilot Chat group puts in Copilot Chat's custom instructions setting: all the handout's skills, with rules for when the AI uses each one.
+_Avoid_: System prompt, skill bundle
 
 **Environment inspection**:
 Letting the AI look at the real material (files, command output, the actual document or error) instead of working from your description of it.

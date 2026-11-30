@@ -160,3 +160,58 @@ test("Copy says so when the text could not be copied", async ({ page }) => {
   await cards(page).first().getByRole("button", { name: "Copy" }).click();
   await expect(cards(page).first().getByRole("button", { name: "Copy failed" })).toBeVisible();
 });
+
+const customInstructions = (page) => page.locator("[data-custom-instructions]");
+
+test("the Custom instructions card sits in Skills for Copilot Chat after the three skill cards, with Copy, a count and a collapsed text panel", async ({ page }) => {
+  await page.goto("./handout/");
+  const section = page.locator("section", { has: page.getByRole("heading", { name: "Skills for Copilot Chat" }) });
+  const card = section.locator("[data-custom-instructions]");
+  await expect(card.locator("h3")).toHaveText("Custom instructions");
+  await expect(card.getByRole("button", { name: "Copy" })).toBeVisible();
+  await expect(card.locator("details")).not.toHaveAttribute("open");
+  await expect(card.locator("[data-skill-text]")).toBeHidden();
+  await expect(card).toContainText("Use it when");
+  const order = await section.locator("[data-skill], [data-custom-instructions]").evaluateAll((els) =>
+    els.map((e) => e.dataset.skill ?? "custom-instructions"));
+  expect(order).toEqual(["grill-me", "prototype", "wait-what", "custom-instructions"]);
+});
+
+test("Custom instructions hold the routing rules and every skill, without the paste-only line, under 8,000 characters", async ({ page }) => {
+  await page.goto("./handout/");
+  const text = await customInstructions(page).locator("[data-skill-text]").textContent();
+  expect(text.startsWith("You have three skills, below. Use one only when its rule fits; otherwise answer normally.")).toBe(true);
+  for (const phrase of ['"grill me" or "prototype this" starts that skill; "just do it" skips it.', 'say so in one line first, e.g. "Using grill-me."']) {
+    expect(text).toContain(phrase);
+  }
+  expect(text).not.toContain("Follow this skill");
+  expect(text.length).toBeLessThan(8000);
+  expect(text.endsWith("</skill>")).toBe(true);
+  for (const name of ["grill-me", "prototype", "wait-what"]) {
+    expect(text).toContain(`<skill name="${name}">`);
+  }
+  // grill-me and prototype are the cards' texts word for word, minus the "Follow this skill…" line and the blank line after it.
+  for (const name of ["grill-me", "prototype"]) {
+    const lines = (await page.locator(`[data-skill="${name}"] [data-skill-text]`).textContent()).split("\n");
+    lines.splice(3, 2);
+    expect(text).toContain(lines.join("\n"));
+  }
+  // wait-what is an instruction to the AI, not the user talking.
+  expect(text).toContain("When the user is lost, re-pitch your last message:");
+  expect(text).not.toContain("Wait, I don't understand");
+  expect(text.match(/<!-- Adapted from mattpocock\/skills/g)).toHaveLength(3);
+});
+
+test("Custom instructions: Copy puts exactly the shown text on the clipboard, and the count matches", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("./handout/");
+  const card = customInstructions(page);
+  await card.locator("summary").click();
+  const shown = await card.locator("[data-skill-text]").innerText();
+  await card.getByRole("button", { name: "Copy" }).click();
+  await expect(card.getByRole("button", { name: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(shown);
+  const text = await card.locator("[data-skill-text]").textContent();
+  const label = await card.locator("[data-skill-length]").textContent();
+  expect(Number(label.replace(/[^0-9]/g, ""))).toBe(text.length);
+});
