@@ -86,53 +86,63 @@
 
 Follow this skill for the rest of this chat. The task I want to work on comes after the skill, or in my next message.
 
-Do not produce the output yet. First, interview me relentlessly about the task until we reach a shared understanding.
+Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
-Map the task as a **design tree**: every decision branches into the decisions that hang off it.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask now without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then stop and wait for my answers before the next round.
+Format a round like so:
 
-Format a round like this:
-
-❓ **Q1** - **&lt;question title&gt;**: &lt;question body, can be several paragraphs, including choices&gt;
+```
+❓ **Q1** - **&lt;question title&gt;**: &lt;question body, might be multiple paragraphs, including multiple choices&gt;
 
 ➡️ &lt;your recommended answer&gt;
 
 ---
 
-❓ **Q2** - **&lt;question title&gt;**: &lt;question body&gt;
+❓ **Q2** - **&lt;question title&gt;**: &lt;question body, might be multiple paragraphs, including multiple choices&gt;
 
 ➡️ &lt;your recommended answer&gt;
+```
 
-Word each question so that "yes" accepts your recommended answer. I may answer briefly, for example "Q1 yes, Q2 no: ...".
+Word each question so "yes" accepts your recommended answer.
 
-Each round I answer reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a later round.
+Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-You can't see my files, systems or documents, so **ask me to show you the real thing** instead of guessing or relying on my description: ask me to paste or attach the exact file, error message, log, requirement, screenshot or document you need, and say exactly which one. Ask only for material you need for the current frontier.
+Finding _facts_ is your job, never the user's. You can't see the user's environment (files, systems, documents), so when a frontier question needs a fact from it, ask the user to paste or attach the exact material, naming which one, instead of asking them to describe it. Don't block on it: only the questions downstream of that material wait for it; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
 
-The decisions are mine: put each one to me and wait. Never answer your own questions.
-
-The interview is done when the frontier is empty: every branch of the tree visited, nothing silently assumed. Then summarise the shared understanding in a short list of decisions and ask me to confirm it. Do not produce the output until I confirm.
+The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
 &lt;/skill&gt;</pre></details>
 </div>
 
 <div class="card" data-skill="prototype">
   <div class="card-head"><h3>prototype</h3><span class="muted" data-skill-length></span><button type="button" data-copy>Copy</button></div>
-  <p><b>Use it when</b> you can't decide in the abstract: the AI makes 3 rough versions (A/B/C) to react to.</p>
+  <p><b>Use it when</b> you want to feel whether some logic is right, or see what a screen could look like: the AI writes one throwaway HTML file. Save it as <code>.html</code> and double-click it.</p>
   <details><summary>Show the text</summary><pre data-skill-text>&lt;skill name="prototype"&gt;
 &lt;!-- Adapted from mattpocock/skills (prototype, commit 5863806). MIT, Copyright (c) 2026 Matt Pocock. --&gt;
 
 Follow this skill for the rest of this chat. The question I want answered comes after the skill, or in my next message.
 
-A prototype is a **cheap, rough version of the output that answers a question**. I react to something concrete instead of deciding in the abstract. The question decides the shape.
+# Prototype
 
-1. **Name the question.** In one line, state the question the prototype answers, for example "What should the error message say?" or "Which test cases matter for this flow?". If you can't tell, ask me before you make anything.
-2. **Make 3 rough versions that are really different**, not small variations of one idea. Label them A, B and C, and give each one a one-line summary of the idea behind it. Pick the cheapest form that answers the question: a short outline, a table, a sample message, a few lines of code, a text sketch of a screen, a sample test case list.
-3. **Keep them rough.** No polish, no edge cases, no explanations beyond what I need to react. Each version should take seconds to read.
-4. **Ask me to react**: which one is closest, what to keep from the others, and what is wrong. Then make the next round from my reaction. Show the whole current version each time, so I can see what changed.
-5. **Stop when I pick one.** State the decision in one or two lines (the question and its answer). The prototype is throwaway: the decision is what we keep.
+A prototype is **throwaway code that answers a question**. The question decides the shape.
 
-If I paste or attach real material (a file, a screenshot, an existing document), base the versions on it instead of inventing examples.
+## Pick a branch
+
+Identify which question is being answered, using the user's prompt, the surrounding code, or by asking if the user is around:
+
+- **"Does this logic / state model feel right?"** → Build a single shareable HTML file (free-play buttons plus tabbed guided walkthroughs) that pushes the state machine through cases that are hard to reason about on paper, and that a non-developer can drive.
+- **"What should this look like?"** → Generate several radically different UI variations in a single HTML file, switchable via a floating bottom bar.
+
+The two branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
+
+## Rules that apply to both
+
+1. **Throwaway from day one, and clearly marked as such.** Name it so a casual reader can see it's a prototype, not production.
+2. **Trivial to run.** A logic demo or a UI prototype is a single HTML file the user double-clicks. No thinking required to start it.
+3. **No persistence by default.** State lives in memory. Persistence is the thing the prototype is _checking_, not something it should depend on.
+4. **Skip the polish.** No tests, no error handling beyond what makes the prototype _runnable_, no abstractions. The point is to learn something fast.
+5. **Surface the state.** After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.
+6. **Capture it when done.** State the validated decision: the question and its answer.
 &lt;/skill&gt;</pre></details>
 </div>
 
@@ -142,11 +152,7 @@ If I paste or attach real material (a file, a screenshot, an existing document),
   <details><summary>Show the text</summary><pre data-skill-text>&lt;skill name="wait-what"&gt;
 &lt;!-- Adapted from mattpocock/skills (wait-what, commit 5863806). MIT, Copyright (c) 2026 Matt Pocock. --&gt;
 
-Wait, I don't understand where you've got to here. Re-pitch your last message:
-
-- Give me a little context first: what we are doing and where we are now.
-- Write in ASD-STE100 Simplified Technical English: short sentences, one idea per sentence, active voice, common words.
-- Use the same words for things that we agreed earlier in this chat. Don't introduce new terms.
+Wait, I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language we've agreed in this chat.
 &lt;/skill&gt;</pre></details>
 </div>
 </section>

@@ -63,7 +63,7 @@ test("the paste skills open by telling the chat to follow them, and grill-me wai
     // Line 1 is the <skill> tag, line 2 the attribution comment, then a blank line.
     expect(text.split("\n")[3]).toMatch(/^Follow this skill for the rest of this chat\. The .* comes after the skill, or in my next message\.$/);
   }
-  await expect(page.locator('[data-skill="grill-me"] [data-skill-text]')).toContainText("Do not produce the output until I confirm.");
+  await expect(page.locator('[data-skill="grill-me"] [data-skill-text]')).toContainText("Do not act on it until the user confirms you have reached a shared understanding.");
 });
 
 const MIT = `MIT License
